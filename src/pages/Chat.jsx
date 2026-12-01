@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { parseSseFrame, parseSources } from "../utils/chatStream.js"
 import "./Chat.css"
 
 // En Vite, import.meta.env contient les variables des fichiers .env
@@ -159,26 +160,6 @@ function Chat() {
             </form>
         </section>
     )
-}
-
-// Un événement SSE peut contenir plusieurs lignes "data:" : on les recolle avec un saut de ligne.
-// Attention : Spring n'ajoute pas d'espace séparateur après "data:", donc le premier espace
-// d'une ligne fait partie du texte du modèle et ne doit pas être supprimé.
-function parseSseFrame(frame) {
-    return frame
-        .split("\n")
-        .filter((line) => line.startsWith("data:"))
-        .map((line) => line.slice(5))
-        .join("\n")
-}
-
-function parseSources(header) {
-    if (!header) return []
-    return header
-        .split(",")
-        .filter(Boolean)
-        // URLEncoder.encode (Java) encode les espaces en "+".
-        .map((name) => decodeURIComponent(name.replace(/\+/g, " ")))
 }
 
 export default Chat

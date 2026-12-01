@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
 import ApiPoke from "../service/ApiPoke"
+import { spriteUrl } from "../utils/pokemon.js"
 
 function PokeDetails() {
     const [data,setData] = useState()
@@ -19,7 +20,7 @@ function PokeDetails() {
           
         },[])
    
-const imgUrl = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/"+id+".png"; 
+const imgUrl = spriteUrl(id)
 let tab=[]
 if(data)
     {

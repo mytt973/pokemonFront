@@ -2,6 +2,8 @@ import { useEffect, useState } from "react"
 import ApiPoke from "../service/ApiPoke"
 import PokeCard from "../components/pokecard/PokeCard"
 import Pagination from "../components/pagination/Pagination"
+import { nextOffset } from "../utils/pagination.js"
+import { pokemonId } from "../utils/pokemon.js"
 
 function Home() {
     const [pagi,SetPagi] = useState(0)
@@ -19,27 +21,8 @@ function Home() {
         
     },[pagi])
 
-    console.log(poke);
-    
-    function changPage(int) {
-    let res = pagi
-    switch (int) {//todo maximum
-        case "→":
-            res+=20
-            break;
-        case "←":
-                res-=20
-            break;  
-        case "...":
-
-            break;  
-        default:
-            if(!Number.isNaN(int)){
-                res=(int*20)
-            }
-          break; 
-    }           
-    SetPagi(res) 
+     function changPage(int) {
+    SetPagi(nextOffset(pagi, int))
 }
 
 return <section>
@@ -48,7 +31,7 @@ return <section>
     <p>Liste des pokemons</p>
 
    <ol>
-    {poke.map((e,index)=>{return<PokeCard  key={index} id={1+index+pagi} name={e.name}/>})}
+    {poke.map((e,index)=>{return<PokeCard  key={index} id={pokemonId(pagi,index)} name={e.name}/>})}
   </ol>
     </div>
    <Pagination page={pagi} effect={changPage}/>

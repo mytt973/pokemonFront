@@ -1,10 +1,12 @@
 import { Navigate, useNavigate } from 'react-router-dom'
 import './pokeCard.css' 
+import { detailPath, spriteUrl } from '../../utils/pokemon.js'
+
  function PokeCard({name,id}){
 const nav =useNavigate()
-const imgUrl = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/"+id+".png"; 
+const imgUrl = spriteUrl(id)
 function clickEvent(e) {
-    nav("/detail/"+id)
+    nav(detailPath(id))
 }
     return(<li  className={id%2==0?'liA':'liB'}>
       <a>{id}</a>

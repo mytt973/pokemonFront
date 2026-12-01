@@ -1,22 +1,18 @@
 import './Pagination.css'
+import { isExtremePage, pageIndex, paginationLabels } from '../../utils/pagination.js'
+
 function Pagination({effect,page}) {
    function pageEffect(data,index){
-   if(!isExtrem(index))
+   if(!isExtremePage(index,page))
         effect(data)
    }
-const tab = ["←","0",page/20+1,page/20+2,page/20+3,"50","→"]
-
-function isExtrem(index) {
- return (index==0 && page==0) || (index==tab.length-1 && page/20==50) 
- 
-}
-
+const tab = paginationLabels(page)
 
    return(<section>
-        <p className='PageInfo'>Page : {page/20}</p>
+        <p className='PageInfo'>Page : {pageIndex(page)}</p>
                 <div className='paginationBlock'>   
                         {tab.map((elem,index)=>{
-                                return(<button  className={'pagination '+isExtrem(index)} onClick={(e)=>pageEffect(e.target.innerHTML,index)}>{elem}</button>)
+                                return(<button key={index} className={'pagination '+isExtremePage(index,page)} onClick={(e)=>pageEffect(e.target.innerHTML,index)}>{elem}</button>)
                         })}
                   </div> 
         </section> )
